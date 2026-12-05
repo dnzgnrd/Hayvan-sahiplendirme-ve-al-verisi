@@ -1,0 +1,197 @@
+.hero-scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: min(420px, 100%);
+  height: min(300px, 70vw);
+  margin-inline: auto;
+  overflow: hidden;
+  background: #241552;
+  border: 3px solid #2a1b3d;
+  border-radius: 1.5rem;
+  box-shadow: 0 3px 0 #2a1b3d;
+}
+
+@media (min-width: 640px) {
+  .hero-scene {
+    height: 300px;
+    border-radius: 2rem;
+    box-shadow: 0 5px 0 #2a1b3d;
+  }
+}
+
+.hero-scene .bubble {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: none;
+  background: #fff;
+  color: #2a1b3d;
+  border: 3px solid #2a1b3d;
+  border-radius: 18px;
+  padding: 0.3rem 0.8rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.hero-scene .bubble.is-on {
+  display: block;
+}
+
+.hero-scene .bgsvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-scene .animals {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.hero-scene .tw {
+  animation: hero-tw 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes hero-tw {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.hero-scene .fl {
+  animation: hero-fl 8s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes hero-fl {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  40% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+.hero-scene .blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-blink 5s infinite;
+}
+
+@keyframes hero-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+.hero-scene .pupil {
+  transition: transform 0.08s;
+}
+
+.hero-scene .an {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.hero-scene .an.jump {
+  animation: hero-jump 0.5s;
+}
+
+@keyframes hero-jump {
+  40% {
+    transform: translateY(-16px) rotate(-3deg);
+  }
+}
+
+.hero-scene .ear {
+  transform-box: fill-box;
+  animation: hero-ear 4s ease-in-out infinite;
+}
+
+.hero-scene .dl {
+  transform-origin: 100% 20%;
+}
+
+.hero-scene .dr {
+  transform-origin: 0 20%;
+  animation-delay: 0.4s;
+}
+
+@keyframes hero-ear {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  88% {
+    transform: rotate(-8deg);
+  }
+  94% {
+    transform: rotate(5deg);
+  }
+}
+
+.hero-scene .tilt {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: hero-tilt 6s ease-in-out infinite;
+}
+
+@keyframes hero-tilt {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  70%,
+  85% {
+    transform: rotate(-9deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-scene {
+    height: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene .tw,
+  .hero-scene .fl,
+  .hero-scene .blink,
+  .hero-scene .ear,
+  .hero-scene .tilt,
+  .hero-scene .an.jump,
+  .hero-scene .pupil {
+    animation: none !important;
+    transition: none !important;
+  }
+}

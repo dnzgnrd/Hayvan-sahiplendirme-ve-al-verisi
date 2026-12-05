@@ -1,0 +1,75 @@
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-paw {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+  transform-origin: 50% 60%;
+  transition: transform 0.25s ease;
+}
+
+.logo-toe {
+  transform-box: fill-box;
+  transform-origin: center;
+  /* ~0.5s zıplama + 6s bekleme */
+  animation: logo-toe-hop 6.5s ease-in-out infinite;
+}
+
+.logo-toe--1 {
+  animation-delay: 0ms;
+}
+
+.logo-toe--2 {
+  animation-delay: 80ms;
+}
+
+.logo-toe--3 {
+  animation-delay: 160ms;
+}
+
+.logo-toe--4 {
+  animation-delay: 240ms;
+}
+
+@keyframes logo-toe-hop {
+  0%,
+  4%,
+  100% {
+    transform: translateY(0);
+  }
+  2% {
+    transform: translateY(-3.5px);
+  }
+}
+
+.logo-mark:hover .logo-paw,
+.logo-mark:focus-visible .logo-paw {
+  animation: logo-wiggle 0.55s ease;
+}
+
+@keyframes logo-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-10deg) scale(1.06);
+  }
+  60% {
+    transform: rotate(8deg) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-toe,
+  .logo-mark:hover .logo-paw,
+  .logo-mark:focus-visible .logo-paw {
+    animation: none !important;
+  }
+}

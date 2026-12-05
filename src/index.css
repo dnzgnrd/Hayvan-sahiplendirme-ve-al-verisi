@@ -1,0 +1,488 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    overscroll-behavior: none;
+  }
+
+  body {
+    @apply m-0 min-h-screen font-body text-night antialiased;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  section {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-4 ring-sky/70 ring-offset-2 ring-offset-lilac;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* eğlenceli arka plan ve kartlar */
+body {
+  background-color: #f4f0ff;
+  background-image:
+    radial-gradient(circle at 10% 16%, rgba(255, 210, 63, 0.42) 0 88px, transparent 89px),
+    radial-gradient(circle at 92% 10%, rgba(255, 107, 138, 0.34) 0 120px, transparent 121px),
+    radial-gradient(circle at 78% 82%, rgba(61, 219, 176, 0.32) 0 140px, transparent 141px),
+    radial-gradient(circle at 14% 88%, rgba(111, 183, 255, 0.34) 0 110px, transparent 111px),
+    radial-gradient(circle at 48% 42%, rgba(255, 210, 63, 0.12) 0 160px, transparent 161px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%232A1B3D' fill-opacity='0.07'%3E%3Cellipse cx='48' cy='58' rx='14' ry='12'/%3E%3Ccircle cx='30' cy='40' r='7'/%3E%3Ccircle cx='42' cy='34' r='7'/%3E%3Ccircle cx='54' cy='34' r='7'/%3E%3Ccircle cx='66' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    96px 96px;
+}
+
+.head {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.head h2 {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  font-family: Fredoka, Nunito, system-ui, sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #2a1b3d;
+  background: #ffd23f;
+  border: 3px solid #2a1b3d;
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 #2a1b3d;
+  transform: rotate(-2deg);
+}
+
+.card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  max-width: 100%;
+  min-width: 0;
+  box-shadow: 0 3px 0 #2a1b3d;
+}
+
+@media (min-width: 640px) {
+  .card {
+    box-shadow: 0 5px 0 #2a1b3d;
+  }
+}
+
+.card.card-tilt:hover {
+  transform: translateY(-8px) rotate(-1.5deg);
+  box-shadow: 8px 8px 0 #2a1b3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.card-tilt:hover {
+    transform: none;
+  }
+}
+
+/* Kartın tamamını kaplayan bağlantı (butonlar relative z-10 ile üstte kalır) */
+.stretched-link {
+  position: static;
+  color: inherit;
+  text-decoration: none;
+}
+
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.card:has(.stretched-link) {
+  cursor: pointer;
+}
+
+/* Nav menü bağlantıları — her biri kendi tonu */
+.nav-link {
+  @apply inline-flex min-h-11 items-center rounded-xl border-3 border-transparent px-3 py-2 font-semibold capitalize text-night;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-link:active {
+  border-color: theme('colors.night');
+  box-shadow: 0 3px 0 theme('colors.night');
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.nav-link:active {
+  transform: translateY(2px) rotate(0deg);
+  box-shadow: none;
+}
+
+.nav-link[aria-current='page'] {
+  border-color: theme('colors.night');
+  box-shadow: 0 3px 0 theme('colors.night');
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.nav-link--sunny:hover,
+.nav-link--sunny:focus-visible,
+.nav-link--sunny:active,
+.nav-link--sunny[aria-current='page'] {
+  background-color: theme('colors.sunny');
+}
+.nav-link--mint:hover,
+.nav-link--mint:focus-visible,
+.nav-link--mint:active,
+.nav-link--mint[aria-current='page'] {
+  background-color: theme('colors.mint');
+}
+.nav-link--blush:hover,
+.nav-link--blush:focus-visible,
+.nav-link--blush:active,
+.nav-link--blush[aria-current='page'] {
+  background-color: theme('colors.blush');
+}
+.nav-link--sky:hover,
+.nav-link--sky:focus-visible,
+.nav-link--sky:active,
+.nav-link--sky[aria-current='page'] {
+  background-color: theme('colors.sky');
+}
+.nav-link--lavender:hover,
+.nav-link--lavender:focus-visible,
+.nav-link--lavender:active,
+.nav-link--lavender[aria-current='page'] {
+  background-color: theme('colors.lavender');
+}
+.nav-link--apricot:hover,
+.nav-link--apricot:focus-visible,
+.nav-link--apricot:active,
+.nav-link--apricot[aria-current='page'] {
+  background-color: theme('colors.apricot');
+}
+
+/* Hamburger: her bağlantı kendi renginde dolu */
+.nav-link-panel {
+  @apply flex min-h-11 w-full items-center rounded-2xl border-3 border-night px-4 py-3 font-semibold capitalize text-night shadow-sticker-sm;
+}
+.nav-link-panel--sunny {
+  background-color: theme('colors.sunny');
+}
+.nav-link-panel--mint {
+  background-color: theme('colors.mint');
+}
+.nav-link-panel--blush {
+  background-color: theme('colors.blush');
+}
+.nav-link-panel--sky {
+  background-color: theme('colors.sky');
+}
+.nav-link-panel--lavender {
+  background-color: theme('colors.lavender');
+}
+.nav-link-panel--apricot {
+  background-color: theme('colors.apricot');
+}
+.nav-link-panel[aria-current='page'] {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link:active {
+    transform: none;
+  }
+}
+
+.clinic-status-pulse {
+  animation: clinic-pulse 1.4s ease-in-out infinite;
+}
+
+.cart-btn-bounce {
+  animation: cart-btn-bounce 0.45s ease;
+}
+
+.cart-badge-bounce {
+  animation: cart-badge-bounce 0.45s ease;
+}
+
+@keyframes cart-btn-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-4px) scale(1.04);
+  }
+  70% {
+    transform: translateY(1px) scale(0.98);
+  }
+}
+
+@keyframes cart-badge-bounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-btn-bounce,
+  .cart-badge-bounce {
+    animation: none !important;
+  }
+}
+
+@keyframes clinic-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinic-status-pulse {
+    animation: none;
+  }
+}
+
+form.ask {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.2rem 1.2rem;
+  color: #2a1b3d;
+  background: linear-gradient(135deg, #ffd23f 0%, #ff6b8a 100%);
+  border: 3px solid #2a1b3d;
+  border-radius: 26px;
+  box-shadow: 6px 6px 0 #2a1b3d;
+}
+
+form.ask::before {
+  content: 'Aklındaki soru ne? 🐾';
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: Fredoka, Nunito, system-ui, sans-serif;
+  font-size: clamp(1.35rem, 3.5vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2a1b3d;
+}
+
+form.ask input,
+form.ask textarea {
+  width: 100%;
+  color: #2a1b3d;
+  background: #fff;
+  border: 3px solid #2a1b3d;
+  border-radius: 16px;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+}
+
+form.ask textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.q-list {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 100%;
+  padding: 0.35rem 0.5rem 1.25rem;
+  overflow-x: clip;
+}
+
+.q {
+  position: relative;
+  margin: 0;
+  padding: 1.15rem 1.15rem 1.4rem;
+  max-width: 100%;
+  color: #2a1b3d;
+  border: 3px solid #2a1b3d;
+  border-radius: 26px;
+  box-shadow: 6px 6px 0 #2a1b3d;
+}
+
+.q,
+.q h2,
+.q h3,
+.q p,
+.q .meta,
+.q .ans,
+.q .ans p {
+  color: #2a1b3d;
+}
+
+.q:nth-child(4n + 1) {
+  background: #ffe98a;
+  transform: rotate(-1.2deg);
+}
+
+.q:nth-child(4n + 2) {
+  background: #b8f5e0;
+  transform: rotate(1deg);
+}
+
+.q:nth-child(4n + 3) {
+  background: #ffc1d0;
+  transform: rotate(-0.85deg);
+}
+
+.q:nth-child(4n + 4) {
+  background: #c5e4ff;
+  transform: rotate(1.15deg);
+}
+
+.q::after {
+  content: '';
+  position: absolute;
+  right: 28px;
+  bottom: -14px;
+  width: 22px;
+  height: 22px;
+  background: inherit;
+  border-right: 3px solid #2a1b3d;
+  border-bottom: 3px solid #2a1b3d;
+  transform: rotate(45deg);
+  box-shadow: 3px 3px 0 #2a1b3d;
+}
+
+.q .meta {
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.q h3,
+.q .q-title {
+  margin: 0 0 0.35rem;
+  font-family: Fredoka, Nunito, system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ans {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.7rem 0 0;
+  padding: 0.65rem 0.9rem;
+  color: #2a1b3d;
+  background: #fff;
+  border-radius: 16px;
+  border-left: 6px solid #3ddbb0;
+  box-shadow: 0 2px 0 rgba(42, 27, 61, 0.12);
+}
+
+.ans p {
+  margin: 0;
+  color: #2a1b3d;
+}
+
+.reply {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.reply input {
+  flex: 1;
+  min-width: 180px;
+  color: #2a1b3d;
+  background: #fff;
+  border: 3px solid #2a1b3d;
+  border-radius: 16px;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+}
+
+@media (prefers-color-scheme: dark) {
+  .q,
+  .q h2,
+  .q h3,
+  .q p,
+  .q .meta,
+  .q .ans,
+  .q .ans p,
+  form.ask,
+  form.ask::before,
+  .head h2 {
+    color: #2a1b3d;
+  }
+}
+
+:root[data-theme='dark'] .q,
+:root[data-theme='dark'] .q h2,
+:root[data-theme='dark'] .q h3,
+:root[data-theme='dark'] .q p,
+:root[data-theme='dark'] .q .meta,
+:root[data-theme='dark'] .q .ans,
+:root[data-theme='dark'] .q .ans p,
+:root[data-theme='dark'] form.ask,
+:root[data-theme='dark'] form.ask::before,
+:root[data-theme='dark'] .head h2 {
+  color: #2a1b3d;
+}
